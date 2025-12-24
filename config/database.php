@@ -63,6 +63,22 @@ return [
             ]) : [],
         ],
 
+        'oracle' => [
+            'driver'         => 'oracle',
+            'tns'            => env('DB_TNS', ''),
+            'host'           => env('DB_HOST', '127.0.0.1'),
+            'port'           => env('DB_PORT', '1521'),
+            'database'       => env('DB_DATABASE', 'FREE'),
+            'username'       => env('DB_USERNAME', 'ENTREPRENEUR'),
+            'password'       => env('DB_PASSWORD', 'entrepreneur2025'),
+            'charset'        => 'AL32UTF8',
+            'prefix'         => '',
+            'prefix_schema'  => '',
+            'edition'        => 'ora$base',
+            'server_version' => '23c',
+        ],
+
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
