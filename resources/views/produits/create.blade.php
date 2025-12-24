@@ -1,5 +1,5 @@
 @extends('base')
-@section('content')
+@section('contenu')
 <style>
     .uper {
         margin-top: 40px;
