@@ -27,25 +27,39 @@ class ProduitController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-            DB::insert("insert into produit(nom_produit,description_produit) values(?,?)",[$request->nom_produit,$request->description_produit]);
-    }
+   public function store(Request $request)
+{
+    $request->validate([
+        'nom_produit' => 'required|string|max:255',
+        'description_produit' => 'required|string',
+    ]);
+
+    DB::insert(
+        "insert into produit(nom_produit, description_produit) values (?, ?)",
+        [$request->nom_produit, $request->description_produit]
+    );
+
+    return redirect()->route('produits.index')
+                     ->with('success', 'Produit ajouté avec succès');
+}
 
     /**
      * Display the specified resource.
      */
     public function show(string $id)
-    {
-        //
+    { 
+        $produit = DB::selectOne("select * from produit where id = ?", [$id]);
+        return view('produits.show', compact('produit'));
     }
+
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
     {
-        //
+        $produit = DB::selectOne("select * from produit where id = ?", [$id]);
+        return view('produits.edit', compact('produit'));
     }
 
     /**
