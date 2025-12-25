@@ -12,7 +12,7 @@ class ProduitController extends Controller
      */
     public function index()
     {
-        $produits=DB::select("select * from produit");
+        $produits=DB::select("select id_produit,nom_produit,description_produit,stock_par_produit(id_produit) as s from produit");
         return view('produits.index',compact('produits'));
     }
 

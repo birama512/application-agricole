@@ -33,7 +33,7 @@
                     <tr>
                         <td>{{ $produit->nom_produit }}</td>
                         <td>{{ $produit->description_produit }}</td>
-                        <td>-</td>
+                        <td>{{ $produit->s }}</td>
                         <td style="display: flex;">
                             <a href="{{ route('produits.edit', $produit->id_produit) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
 
