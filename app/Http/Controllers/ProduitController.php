@@ -30,6 +30,7 @@ class ProduitController extends Controller
     public function store(Request $request)
     {
             DB::insert("insert into produit(nom_produit,description_produit) values(?,?)",[$request->nom_produit,$request->description_produit]);
+            return redirect()->route('produits.index')->with('success','Produit ajoute avec succes');
     }
 
     /**

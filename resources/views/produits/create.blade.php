@@ -18,7 +18,7 @@
                 @endforeach
             </ul>
         </div><br />
-            
+
         @endif
 
         <form method="post" action="{{ route('produits.store') }}">
