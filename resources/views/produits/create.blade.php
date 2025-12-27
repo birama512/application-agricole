@@ -1,4 +1,5 @@
 @extends('base')
+@section('titre','Ajout produit')
 @section('contenu')
 <style>
     .uper {
@@ -23,18 +24,24 @@
 
         <form method="post" action="{{ route('produits.store') }}">
             @csrf
-            <div class="form-group">
-                <label for="nom_produit">Nom_Produit:</label>
-                <input type="text" class="form-control" name="nom_produit"/>
+            <div class="form-floating mb-3">
+                <input required name="nom_produit" type="text" class="form-control" id="floatingInput1" placeholder="Ex : carotte">
+                <label for="floatingInput1">Nom du produit</label>
             </div>
 
-            <div class="form-group">
-                <label for="description_produit">Description_Produit:</label>
-                <input type="text" class="form-control" name="description_produit"/>
+            <div class="form-floating mb-3">
+                <input  required type="text" name="description_produit" class="form-control" placeholder="Description du produit" id="floatingInput2" style="height: 100px">
+                <label for="floatingTextarea2">Description de la filière</label>
             </div>
-            <button type="submit" class="btn btn-primary">Ajouter</button>
+            <div class="d-grid gap-2">
+                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
+                    Annuler l'ajout
+                </a>
+                <button class="btn btn-primary" type="submit">
+                    Ajouter le produit
+                </button>
+            </div>
         </form>
-            
     </div>
 </div>
 @endsection

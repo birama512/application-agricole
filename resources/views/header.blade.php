@@ -22,10 +22,9 @@
         </li>
 
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle active" href="#">
+          <a class="nav-link dropdown-toggle active" href="#"  data-bs-toggle="dropdown">
             Mouvements
           </a>
-
           <ul class="dropdown-menu bg-primary">
             <li><a class="dropdown-item" href="{{ route('ventes.index') }}">Ventes</a></li>
             <li><a class="dropdown-item" href="{{ route('pertes.index') }}">Pertes</a></li>
@@ -38,6 +37,17 @@
         <input class="form-control me-2" type="search" placeholder="Rechercher..." aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Rechercher</button>
       </form>
+      <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle me-3" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Mon profil</a></li>
+                <li><a class="dropdown-item" href="#">Déconnexion</a></li>
+            </ul>
+          </li>
+      </ul>
     </div>
   </div>
 </nav>

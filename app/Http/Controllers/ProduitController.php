@@ -29,7 +29,11 @@ class ProduitController extends Controller
      */
     public function store(Request $request)
     {
-            DB::insert("insert into produit(nom_produit,description_produit) values(?,?)",[$request->nom_produit,$request->description_produit]);
+            $validated = $request->validate([
+            'nom_produit' => 'required|max:50',
+            'description_produit' => ''
+        ]);
+            DB::insert("insert into produit(nom_produit,description_produit) values(?,?)",[$validated['nom_produit'],$validated['description_produit']]);
             return redirect()->route('produits.index')->with('success','Produit ajoute avec succes');
     }
 
@@ -46,7 +50,8 @@ class ProduitController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $produit=DB::selectOne('select * from produit where id_produit=?',[$id]);
+        return view('produits.edit',compact('produit'));
     }
 
     /**
@@ -54,7 +59,13 @@ class ProduitController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         $validated = $request->validate([
+            'nom_produit' => 'required|max:50',
+            'description_produit' => ''
+        ]);
+        DB::update('update produit set nom_produit=?, description_produit=? where id_produit=?',[$validated['nom_produit'],$validated['description_produit'],$id]);
+        return redirect()->route('produits.index')
+         ->with('success', 'Produit modifiée avec succès !');
     }
 
     /**
@@ -62,6 +73,7 @@ class ProduitController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        DB::delete("delete from produit where id_produit = ?",[$id]);
+        return redirect()->route('produits.index')->with('success',"produit supprimé avec succés");
     }
 }
