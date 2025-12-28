@@ -36,7 +36,7 @@
                         <td>{{ $produit->description_produit }}</td>
                         <td>{{ $produit->s }}</td>
                         <td style="display: flex;">
-                            <a href="" class="btn btn-sm btn-danger" style="margin-right: 5px;">Voir varietes</a>
+                            <a href="{{ route('liste_varietes',$produit->id_produit) }}" class="btn btn-sm btn-danger" style="margin-right: 5px;">Voir varietes</a>
                             <a href="{{ route('produits.edit', $produit->id_produit) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
 
                             <form action="{{ route('produits.destroy', $produit->id_produit) }}" method="post">

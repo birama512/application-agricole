@@ -22,12 +22,12 @@
                 <label for="floatingTextarea2">Description de la filière</label>
             </div>
             <div class="d-grid gap-2">
-                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
-                    Annuler la modification du produit
-                </a>
                 <button class="btn btn-warning" type="submit">
                     Enregistrer le produit
                 </button>
+                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
+                    Annuler la modification du produit
+                </a>
             </div>
 
         </form>

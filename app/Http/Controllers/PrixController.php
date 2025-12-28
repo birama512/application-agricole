@@ -1,9 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 class PrixController extends Controller
 {
     /**
@@ -11,7 +10,8 @@ class PrixController extends Controller
      */
     public function index()
     {
-        //
+        $prix=DB::select('select * from prix_marche');
+        return view('prix.index',compact('prix'));
     }
 
     /**
@@ -19,7 +19,8 @@ class PrixController extends Controller
      */
     public function create()
     {
-        //
+         $varietes=DB::select('select * from variete');
+        return view('prix.create',compact('varietes'));
     }
 
     /**

@@ -15,3 +15,4 @@ Route::resource('varietes',VarieteController::class);
 Route::resource('ventes',VenteController::class);
 Route::resource('pertes',PerteController::class);
 Route::resource('prix',PrixController::class);
+Route::get('/produits/{id}/varietes',[ProduitController::class,'voir_varietes'])->name('liste_varietes');

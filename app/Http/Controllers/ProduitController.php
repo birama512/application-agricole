@@ -76,4 +76,10 @@ class ProduitController extends Controller
         DB::delete("delete from produit where id_produit = ?",[$id]);
         return redirect()->route('produits.index')->with('success',"produit supprimé avec succés");
     }
+    
+    public function voir_varietes($id_produit){
+        $varietes=DB::select('select id_variete,nom_variete,caracteristique,id_produit,stock_par_variete(id_variete) as st from variete where id_produit=?',[$id_produit]);
+        $produit=DB::selectOne('select * from produit where id_produit=?',[$id_produit]);
+        return view('varietes.index',compact('varietes','produit'));
+    }
 }
