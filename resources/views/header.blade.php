@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-danger" data-bs-theme="dark">
+<nav class="navbar navbar-expand-lg bg-danger fixed-top" data-bs-theme="dark">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">
       Gestion de la comptabilité

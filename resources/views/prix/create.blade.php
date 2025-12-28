@@ -6,7 +6,7 @@
         margin-top: 40px;
     }
 </style>
-<div class="card uper">
+<div class="card uper mx-auto" style="max-width: 700px;">
     <div class="card-header">
       Ajouter un prix
     </div>
@@ -35,11 +35,11 @@
             </div>
 
             <div class="form-floating mb-3">
-                <input  required type="text" name="nom_marche" class="form-control" placeholder="nom du marche" id="floatingInput2" style="height: 100px">
+                <input  required type="text" name="nom_marche" class="form-control" placeholder="nom du marche" id="floatingInput3" style="height: 100px">
                 <label for="floatingTextarea2">Nom du marche</label>
             </div>
-            <div class="form-select">
-                <select name="id_variete">
+            <div class="form-floating mb-3">
+                <select name="id_variete" class="form-select">
                 <option value="">choisir une variete</option>
                 @foreach ($varietes as $variete )
                     <option value="{{ $variete->id_variete }}">{{ $variete->nom_variete }}</option>
@@ -48,9 +48,9 @@
             </div>
             <div class="d-grid gap-2 mt-3">
                 <button class="btn btn-primary" type="submit">
-                    Ajouter le produit
+                    Ajouter le prix
                 </button>
-                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
+                <a href="{{ route("prix.index") }}" class="btn btn-secondary mb-3">
                     Annuler l'ajout
                 </a>
                 

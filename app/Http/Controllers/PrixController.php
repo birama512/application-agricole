@@ -10,7 +10,7 @@ class PrixController extends Controller
      */
     public function index()
     {
-        $prix=DB::select('select * from prix_marche');
+        $prix=DB::select('select p.*,v.nom_variete as nom_variete from prix_marche p inner join variete v on v.id_variete=p.id_variete');
         return view('prix.index',compact('prix'));
     }
 
@@ -28,7 +28,13 @@ class PrixController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'prix_kg' => 'required',
+            'date_application' => 'required|date',
+            'nom_marche' =>'required|max:50',
+        ]);
+            DB::insert("insert into prix_marche(prix_kg,date_application,nom_marche,id_variete) values(?,?,?,?)",[$validated['prix_kg'],$validated['date_application'],$validated['nom_marche'],$request->id_variete]);
+            return redirect()->route('prix.index')->with('success','Prix ajoute avec succes');
     }
 
     /**
@@ -44,7 +50,8 @@ class PrixController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $prix=DB::selectOne('select p.*,v.nom_variete as variete from prix_marche p inner join variete v on v.id_variete=p.id_variete where id_prix=?',[$id]);
+        return view('prix.edit',compact('prix'));
     }
 
     /**
@@ -52,7 +59,14 @@ class PrixController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'prix_kg' => 'required',
+            'date_application' => 'required|date',
+            'nom_marche' =>'required|max:50',
+        ]);
+        DB::update('update prix_marche set prix_kg=?, date_application=?,nom_marche=? where id_prix=?',[$validated['prix_kg'],$validated['date_application'],$validated['nom_marche'],$id]);
+        return redirect()->route('prix.index')
+         ->with('success', 'Prix modifiée avec succès !');
     }
 
     /**
@@ -60,6 +74,7 @@ class PrixController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        DB::delete("delete from prix_marche where id_prix =?",[$id]);
+        return redirect()->route('prix.index')->with('success',"prix supprimé avec succés");
     }
 }

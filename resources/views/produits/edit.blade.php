@@ -19,7 +19,7 @@
             </div>
             <div class="form-floating mb-3">
                 <input  required value="{{ $produit->description_produit }}" type="text" name="description_produit" class="form-control" placeholder="Description du produit" id="floatingInput2" style="height: 100px">
-                <label for="floatingTextarea2">Description de la filière</label>
+                <label for="floatingTextarea2">Description du produit</label>
             </div>
             <div class="d-grid gap-2">
                 <button class="btn btn-warning" type="submit">

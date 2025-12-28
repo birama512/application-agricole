@@ -1,3 +1,6 @@
+@php
+    use Carbon\Carbon;
+@endphp
 @extends('base')
 @section('titre','Liste des produits')
 @section('contenu')
@@ -30,9 +33,9 @@
             <tbody>
                 @foreach ($prix as $p)
                     <tr>
-                        <td>{{ $p->id_variete->nom_variete}}</td>
+                        <td>{{ $p->nom_variete}}</td>
                         <td>{{ $p->prix_kg }}</td>
-                        <td>{{ $p->date_application }}</td>
+                        <td>{{Carbon::parse($p->date_application)->format('d/m/Y') }}</td>
                         <td>{{ $p->nom_marche}}</td>
                         <td style="display: flex;">
                             <a href="{{ route('prix.edit', $p->id_prix) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
