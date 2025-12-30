@@ -10,7 +10,7 @@ class PrixController extends Controller
      */
     public function index()
     {
-        $prix=DB::select('select p.*,v.nom_variete as nom_variete from prix_marche p inner join variete v on v.id_variete=p.id_variete');
+        $prix=DB::select('select p.*,v.nom_variete as nom_variete from prix_marche p inner join variete v on v.id_variete=p.id_variete order by p.date_application desc');
         return view('prix.index',compact('prix'));
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class VenteController extends Controller
 {
@@ -11,7 +12,9 @@ class VenteController extends Controller
      */
     public function index()
     {
-        //
+        $ventes=DB::select('select v.*,var.nom_variete as variete,montant_vente(v.id_vente) as mv from vente v inner join stock s on s.id_stock=v.id_stock
+        inner join recolte r on r.id_recolte=s.id_recolte inner join variete var on var.id_variete=r.id_variete');
+        return view('ventes.index',compact('ventes')); 
     }
 
     /**
@@ -19,7 +22,8 @@ class VenteController extends Controller
      */
     public function create()
     {
-        //
+        $varietes=DB::select('select * from variete');
+        return view('ventes.create',compact('varietes'));
     }
 
     /**
@@ -27,7 +31,19 @@ class VenteController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'date_vente' => 'required|date',
+            'quantite_vendue_kg' =>'required',
+        ]);
+        $id_stock=DB::selectOne('select s.id_stock from stock s
+        inner join recolte r on r.id_recolte=s.id_recolte where r.id_variete=?',[$request->id_variete]);
+        if (!$id_stock) {
+        return back()->withErrors([
+            'id_variete' => 'Aucun stock disponible pour cette variété'
+        ]);
+    }
+            DB::insert("insert into vente(date_vente,quantite_vendue_kg,id_stock) values(?,?,?)",[$validated['date_vente'],$validated['quantite_vendue_kg'],$id_stock->id_stock]);
+            return redirect()->route('ventes.index')->with('success','Vente enregistré avec succes');
     }
 
     /**
@@ -59,6 +75,7 @@ class VenteController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        DB::delete("delete from vente where id_vente = ?",[$id]);
+        return redirect()->route('ventes.index')->with('success',"Vente annulé avec succés");
     }
 }

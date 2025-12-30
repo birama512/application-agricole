@@ -16,7 +16,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link active" href="#">
+          <a class="nav-link active" href="{{ route('recoltes.index') }}">
             Recolte
           </a>
         </li>
@@ -45,7 +45,7 @@
               <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="#">Mon profil</a></li>
                 <li><a class="dropdown-item" href="#">Déconnexion</a></li>
-            </ul>
+              </ul>
           </li>
       </ul>
     </div>

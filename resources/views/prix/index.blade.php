@@ -2,11 +2,11 @@
     use Carbon\Carbon;
 @endphp
 @extends('base')
-@section('titre','Liste des produits')
+@section('titre','Prix des marchés')
 @section('contenu')
 
     <div class="row">
-        <h3>La gestion des prix</h3>
+        <h3>La gestion des prix des varietés</h3>
 
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
             <a href="{{ route('prix.create') }}" class="btn btn-primary me-md-2" type="button">
