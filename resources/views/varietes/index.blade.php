@@ -6,7 +6,7 @@
         <h3>La gestion des varietes de {{ $produit->nom_produit }}</h3>
 
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a href="{{ route('varietes.create') }}" class="btn btn-primary me-md-2" type="button">
+            <a href="{{ route('varietes.create')}}" class="btn btn-primary me-md-2" type="button">
                 Ajouter une variete
             </a>
         </div>
@@ -23,7 +23,7 @@
                     <th>Nom Varieté</th>
                     <th>Caracteristique</th>
                     <th>Stock disponible</th>
-                    <th>action</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -35,7 +35,7 @@
                         <td style="display: flex;">
                             <a href="{{ route('varietes.edit', $variete->id_variete) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
 
-                            <form action="{{ route('varietes.destroy', $variete->id_variete) }}" method="post">
+                            <form action="{{ route('varietes.destroy',  $variete->id_variete) }}" method="post">
                                 @csrf
                                 @method('DELETE')
                                 <button

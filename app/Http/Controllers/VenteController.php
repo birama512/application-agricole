@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -31,7 +32,8 @@ class VenteController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        try{
+            $validated = $request->validate([
             'date_vente' => 'required|date',
             'quantite_vendue_kg' =>'required',
         ]);
@@ -44,6 +46,11 @@ class VenteController extends Controller
     }
             DB::insert("insert into vente(date_vente,quantite_vendue_kg,id_stock) values(?,?,?)",[$validated['date_vente'],$validated['quantite_vendue_kg'],$id_stock->id_stock]);
             return redirect()->route('ventes.index')->with('success','Vente enregistré avec succes');
+        }catch(QueryException $e){
+            if(str_contains($e->getMessage(),'ORA-20100')){
+                return redirect()->route('ventes.index')->with('echec','Vente annulée: stock insuffisant');
+            }
+        }
     }
 
     /**

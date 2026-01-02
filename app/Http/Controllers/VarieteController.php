@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class VarieteController extends Controller
 {
@@ -19,7 +20,8 @@ class VarieteController extends Controller
      */
     public function create()
     {
-        //
+        $produits=DB::select('select * from produit');
+        return view('varietes.create',compact('produits'));
     }
 
     /**
@@ -27,7 +29,12 @@ class VarieteController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nom_variete' => 'required|max:50',
+            'caracteristique' => 'required',
+        ]);
+            DB::insert("insert into variete(nom_variete,caracteristique,id_produit) values(?,?,?)",[$validated['nom_variete'],$validated['caracteristique'],$request->id_produit]);
+            return redirect()->route('liste_varietes',$request->id_produit)->with('success','Variete ajoute avec succes');
     }
 
     /**
@@ -43,7 +50,8 @@ class VarieteController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $variete=DB::selectOne('select * from variete where id_variete=?',[$id]);
+        return view('varietes.edit',compact('variete'));
     }
 
     /**
@@ -51,7 +59,13 @@ class VarieteController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'nom_variete' => 'required|max:50',
+            'caracteristique' => 'required'
+        ]);
+        $idproduit=DB::selectOne('select * from produit p inner join variete v on p.id_produit=v.id_produit');
+        DB::update('update variete set nom_variete=?, caracteristique=? where id_variete=?',[$validated['nom_variete'],$validated['caracteristique'],$id]);
+        return redirect()->route('liste_varietes',$idproduit->id_produit)->with('success', 'Variete modifiée avec succès !');
     }
 
     /**
@@ -59,6 +73,7 @@ class VarieteController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        DB::delete('delete from variete where id_variete=?',[$id]);
+        return redirect()->back()->with('succes','varieté supprimé avec succes');
     }
 }

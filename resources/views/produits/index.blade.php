@@ -26,7 +26,7 @@
                     <th>Nom</th>
                     <th>Description</th>
                     <th>Stock global</th>
-                    <th>action</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>

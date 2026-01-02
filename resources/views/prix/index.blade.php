@@ -27,7 +27,6 @@
                     <th>Prix par Kg</th>
                     <th>Date d'application</th>
                     <th>Nom marché</th>
-                    <th>action</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,20 +36,6 @@
                         <td>{{ $p->prix_kg }}</td>
                         <td>{{Carbon::parse($p->date_application)->format('d/m/Y') }}</td>
                         <td>{{ $p->nom_marche}}</td>
-                        <td style="display: flex;">
-                            <a href="{{ route('prix.edit', $p->id_prix) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
-
-                            <form action="{{ route('prix.destroy', $p->id_prix) }}" method="post">
-                                @csrf
-                                @method('DELETE')
-                                <button
-                                    type="submit"
-                                    onclick="return confirm('Êtes-vous sûr de la suppression ?')"
-                                    class="btn btn-sm btn-danger">
-                                    Supprimer
-                                </button>
-                            </form>
-                        </td>
                     </tr>
                 @endforeach
             </tbody>

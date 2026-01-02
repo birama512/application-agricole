@@ -18,5 +18,6 @@
     <footer>
         @include('footer')
     </footer>
+    @yield('script')
 </body>
 </html>

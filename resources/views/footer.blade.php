@@ -1,3 +1,7 @@
-<footer class="bg-danger text-white text-center py-3 fixed-bottom ">
-    Application Agricole © {{ date('Y') }}
+<footer class="bg-danger text-white text-center py-2 fixed-bottom shadow">
+    <div class="container">
+        <span class="fw-semibold">
+            <i class="bi bi-leaf"></i> Application Agricole © {{ date('Y') }}
+        </span>
+    </div>
 </footer>

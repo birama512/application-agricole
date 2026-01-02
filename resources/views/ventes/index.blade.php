@@ -19,6 +19,11 @@
                 {{ Session::get('success') }}
             </div>
         @endif
+        @if (Session::has("echec"))
+             <div class="alert alert-danger">
+                {{ Session::get('echec') }}
+            </div>
+        @endif
 
         <table class="table table-striped table-bordered mt-3">
             <thead>
@@ -27,7 +32,7 @@
                     <th>Quantité vendue en kg</th>
                     <th>Montant total</th>
                     <th>date vente</th>
-                    <th>action</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
