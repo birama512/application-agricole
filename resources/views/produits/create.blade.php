@@ -34,12 +34,12 @@
                 <label for="floatingTextarea2">Description du produit</label>
             </div>
             <div class="d-grid gap-2">
-                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
-                    Annuler l'ajout
-                </a>
                 <button class="btn btn-primary" type="submit">
-                    Ajouter le produit
+                    Ajouter un produit
                 </button>
+                <a href="{{ route("produits.index") }}" class="btn btn-secondary mb-3">
+                    Annuler
+                </a>
             </div>
         </form>
     </div>

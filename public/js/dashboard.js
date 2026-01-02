@@ -28,7 +28,7 @@ new Chart(var2, {
     data: {
       labels: obj.noms_mois,
       datasets: [{
-        label: 'Recolte par mois',
+        label: 'Recolte par mois en KG',
         data: obj.quantites,
         borderWidth: 1
       }]
@@ -47,7 +47,7 @@ new Chart(var2, {
     data: {
       labels: obj.noms_ms,
       datasets: [{
-        label: 'Ventes par mois',
+        label: 'Ventes par mois en FCFA',
         data: obj.montants,
         tension: 1
       }]
@@ -66,7 +66,7 @@ new Chart(var2, {
     data: {
       labels: obj.noms,
       datasets: [{
-        label: '# of Votes',
+        label: 'Pertes par moix en FCFA',
         data: obj.pertes,
         borderWidth: 1
       }]

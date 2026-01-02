@@ -11,6 +11,7 @@ use App\Http\Controllers\RechercheController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class,'index'])->name('dashboard');
+Route::get('/filtre',[DashboardController::class,'filtre'])->name('dashboard.filtre');
 Route::resource('produits',ProduitController::class);
 Route::resource('varietes',VarieteController::class);
 Route::resource('ventes',VenteController::class);

@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-danger fixed-top shadow">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow">
   <div class="container-fluid">
     <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
       <i class="bi bi-graph-up"></i> Dashboard
