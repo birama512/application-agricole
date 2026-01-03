@@ -8,9 +8,9 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $ca=DB::selectOne('select sum(montant_vente(id_vente)) as total from vente');
-        $perte=DB::selectOne('select sum(montant_perte(id_perte)) as per from perte');
-        $stockglobal=DB::selectOne('select sum(stock_par_produit(id_produit)) as s from produit');
+        $ca=DB::selectOne('select * from chiffre_affaire');
+        $perte=DB::selectOne('select * from perte_total');
+        $stockglobal=DB::selectOne('select * from stock_global');
         $r1=DB::select('select p.nom_produit,stock_par_produit(p.id_produit) as stock from produit p');
         $noms_produits = collect($r1)->pluck('nom_produit');
         $stocks = collect($r1)->pluck('stock')->map(fn($v) => (int) $v);

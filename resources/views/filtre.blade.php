@@ -3,14 +3,15 @@
 @section('contenu')
 <form action="{{ route('dashboard.filtre') }}" method="get">
     <label for="">Du</label>
-    <input type="date" name="du">
+    <input type="date" name="du" value="{{ request('du') }}">
     <label for="">Au</label>
-    <input type="date" name="au">
-    <button type="submit">Filtrer</button>
+    <input type="date" name="au" value="{{ request('au') }}">
+    <button type="submit" class="btn btn-primary">Filtrer</button>
+    <a href="{{ route('dashboard') }}" class="btn btn-danger">raffraichir</a>
 </form>
 <div class="row mb-4 mt-4">
     <div class="col-md-4">
-        <div class="card text-center shadow">
+        <div class="card text-center text-white shadow bg-success">
             <div class="card-body">
                 <h6>Chiffre d'affaires en FCFA</h6>
                 <h3>{{ $ca->total }}</h3>
@@ -18,7 +19,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card text-center shadow">
+        <div class="card text-center text-white shadow bg-danger">
             <div class="card-body">
                 <h6>Total Pertes en FCFA</h6>
                 <h3>{{ $perte->per }}</h3>
@@ -29,7 +30,7 @@
 </div
 >
 <div>
-    <div style="width: 500px;float:right;">
+    <div style="width: 500px;float:right;margin-top:50px;">
         <canvas id="diag2"></canvas>
     </div>
 </div>
@@ -38,7 +39,7 @@
     <div style="width: 500px;float:left;margin-top:50px;">
         <canvas id="diag3"></canvas>
     </div>
-    <div style="width: 300px;float:right;margin-top:50px;">
+    <div style="width: 250px;height:300px;float:left;margin-top:50px;">
         <canvas id="diag4"></canvas>
     </div>
 </div>
