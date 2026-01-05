@@ -36,8 +36,8 @@
                         <td>{{ $produit->description_produit }}</td>
                         <td>{{ $produit->s }}</td>
                         <td style="display: flex;">
-                            <a href="{{ route('liste_varietes',$produit->id_produit) }}" class="btn btn-sm btn-primary" style="margin-right: 5px;">Voir varietes</a>
-                            <a href="{{ route('produits.edit', $produit->id_produit) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
+                            <a href="{{ route('liste_varietes',$produit->id_produit) }}" class="btn btn-sm btn-primary" style="margin-right: 5px;"><i class="bi bi-eye"></i></a>
+                            <a href="{{ route('produits.edit', $produit->id_produit) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;"><i class="bi bi-pencil-square"></i></a>
 
                             <form action="{{ route('produits.destroy', $produit->id_produit) }}" method="post">
                                 @csrf
@@ -46,7 +46,7 @@
                                     type="submit"
                                     onclick="return confirm('Êtes-vous sûr de la suppression ?')"
                                     class="btn btn-sm btn-danger">
-                                    Supprimer
+                                    <i class="bi bi-trash3"></i>
                                 </button>
                             </form>
                         </td>

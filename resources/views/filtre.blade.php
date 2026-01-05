@@ -7,7 +7,7 @@
     <label for="">Au</label>
     <input type="date" name="au" value="{{ request('au') }}">
     <button type="submit" class="btn btn-primary">Filtrer</button>
-    <a href="{{ route('dashboard') }}" class="btn btn-danger">raffraichir</a>
+    <a href="{{ route('dashboard') }}" class="btn btn-danger">Rafraichir</a>
 </form>
 <div class="row mb-4 mt-4">
     <div class="col-md-4">

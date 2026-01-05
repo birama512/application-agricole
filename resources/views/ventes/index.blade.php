@@ -50,7 +50,7 @@
                                     type="submit"
                                     onclick="return confirm('Êtes-vous sûr de vouloir annuler la vente ?')"
                                     class="btn btn-sm btn-danger">
-                                    Annuler la vente
+                                    <i class="bi bi-x-circle"></i> Annuler
                                 </button>
                             </form>
                         </td>

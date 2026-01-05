@@ -14,7 +14,7 @@ class VenteController extends Controller
     public function index()
     {
         $ventes=DB::select('select v.*,var.nom_variete as variete,montant_vente(v.id_vente) as mv from vente v inner join stock s on s.id_stock=v.id_stock
-        inner join recolte r on r.id_recolte=s.id_recolte inner join variete var on var.id_variete=r.id_variete');
+        inner join recolte r on r.id_recolte=s.id_recolte inner join variete var on var.id_variete=r.id_variete order by v.date_vente desc');
         return view('ventes.index',compact('ventes')); 
     }
 

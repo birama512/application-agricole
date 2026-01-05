@@ -54,7 +54,13 @@
           <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Mon profil</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+            <li>
+              <form action="{{ route('logout') }}" method="post">
+                @csrf
+                <button class="dropdown-item text-danger"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
+              </form>
+              </a>
+            </li>
           </ul>
         </li>
       </ul>

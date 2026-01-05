@@ -33,7 +33,7 @@
                         <td>{{ $variete->caracteristique }}</td>
                         <td>{{ $variete->st }}</td>
                         <td style="display: flex;">
-                            <a href="{{ route('varietes.edit', $variete->id_variete) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;">Modifier</a>
+                            <a href="{{ route('varietes.edit', $variete->id_variete) }}" class="btn btn-sm btn-warning" style="margin-right: 5px;"><i class="bi bi-pencil-square"></i></a>
 
                             <form action="{{ route('varietes.destroy',  $variete->id_variete) }}" method="post">
                                 @csrf
@@ -42,7 +42,7 @@
                                     type="submit"
                                     onclick="return confirm('Êtes-vous sûr de la suppression ?')"
                                     class="btn btn-sm btn-danger">
-                                    Supprimer
+                                    <i class="bi bi-trash3"></i>
                                 </button>
                             </form>
                         </td>

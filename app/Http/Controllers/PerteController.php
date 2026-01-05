@@ -13,7 +13,7 @@ class PerteController extends Controller
     public function index()
     {
         $pertes=DB::select('select p.*,var.nom_variete as variete,montant_perte(p.id_perte) as mont_perte from perte p inner join stock s on s.id_stock=p.id_stock
-        inner join recolte r on r.id_recolte=s.id_recolte inner join variete var on var.id_variete=r.id_variete');
+        inner join recolte r on r.id_recolte=s.id_recolte inner join variete var on var.id_variete=r.id_variete order by p.date_perte desc');
         return view('pertes.index',compact('pertes'));
     }
 

@@ -12,7 +12,7 @@ class RecolteController extends Controller
      */
     public function index()
     {
-        $recoltes=DB::select('select r.id_recolte,r.quantite_recolte_kg,r.date_recolte,r.id_variete,v.nom_variete as variete,stock_par_recolte(r.id_recolte) as q from recolte r inner join variete v on r.id_variete=v.id_variete');
+        $recoltes=DB::select('select r.id_recolte,r.quantite_recolte_kg,r.date_recolte,r.id_variete,v.nom_variete as variete,stock_par_recolte(r.id_recolte) as q from recolte r inner join variete v on r.id_variete=v.id_variete order by r.date_recolte desc');
         return view('recoltes.index',compact('recoltes'));
     }
 
