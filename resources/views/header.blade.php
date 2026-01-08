@@ -52,8 +52,6 @@
             <i class="bi bi-person-circle fs-5"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Mon profil</a></li>
-            <li><hr class="dropdown-divider"></li>
             <li>
               <form action="{{ route('logout') }}" method="post">
                 @csrf
